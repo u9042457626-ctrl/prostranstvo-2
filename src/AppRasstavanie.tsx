@@ -562,6 +562,8 @@ function AppRasstavanie() {
         <ArrowUpRight className="w-4 h-4" />
       </button>
 
+      {formOpen && <BookingForm onClose={() => setFormOpen(false)} />}
+
       {/* Analytics: Meta Pixel — PageView in index.html, ViewContent on load, Lead on Telegram click (NOT Purchase). Purchase fires only after confirmed payment, which happens off-site in Telegram; if server-side confirmation becomes available, fire fbq('track','Purchase',{value:19,currency:'USD'}) from that callback. */}
       <script
         dangerouslySetInnerHTML={{
