@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, CircleDollarSign, Wind, TrendingDown, Brain, Sun } from "lucide-react";
+import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, Wind, Brain, Sun, Home, Scale, RussianRuble } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const TG_LINK = "https://t.me/prostranstvopsihologii1_bot";
-const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo.psihologii/";
 
 const heroImg =
   "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
@@ -17,71 +16,86 @@ const finalImg =
 const states = [
   {
     no: "01",
-    title: "Постоянно думаете о прошлом",
-    text: "Снова вспоминаете разговоры, хорошие моменты и то, что хотелось бы изменить.",
+    title: "Трудно обрести спокойствие",
+    text: "После развода душевное равновесие возвращается не сразу.",
   },
   {
     no: "02",
-    title: "Осталась обида или злость",
-    text: "Вроде бы всё закончилось, но некоторые слова и поступки до сих пор задевают.",
+    title: "Злость, обида или чувство вины",
+    text: "Испытываете чувства, которые тяжело носить в себе.",
   },
   {
     no: "03",
-    title: "Вините себя",
-    text: "Думаете, что могли поступить иначе. Снова и снова ищете, где допустили ошибку.",
+    title: "Тревога о будущем",
+    text: "Не знаете, как сложится жизнь дальше, и это тревожит.",
   },
   {
     no: "04",
-    title: "Тревожно за будущее",
-    text: "Не знаете, как привыкнуть к жизни без этих отношений и что делать дальше.",
+    title: "Эмоциональное истощение",
+    text: "Сил почти нет, а привычные дела даются с трудом.",
+  },
+  {
+    no: "05",
+    title: "Трудно привыкнуть к новой жизни",
+    text: "Привычный уклад изменился, и к нему нужно адаптироваться.",
   },
 ];
 
-// Block 3 — reasons (why it's hard to let go)
+// Block 3 — reasons (why it's hard to recover after divorce)
 const reasons = [
   {
-    icon: TrendingDown,
-    title: "Осталось много вопросов",
-    text: "Вы пытаетесь понять, почему всё произошло именно так и можно ли было что-то изменить.",
-  },
-  {
-    icon: HelpCircle,
-    title: "Трудно привыкнуть к переменам",
-    text: "Раньше вы многое делали вместе. Теперь приходится привыкать к другой жизни.",
-  },
-  {
-    icon: Heart,
-    title: "Воспоминания возвращаются",
-    text: "Иногда кажется, что стало легче. Но случайная фотография, песня или место снова напоминают о прошлом.",
-  },
-  {
-    icon: Wind,
-    title: "Не знаете, что делать с чувствами",
-    text: "Вы можете одновременно скучать, злиться и понимать, что возвращаться не хотите.",
-  },
-];
-
-// Block 4 — how consultation can help (different layout: vertical list with accents)
-const helpDirections = [
-  {
-    icon: Compass,
-    title: "Разобраться в чувствах",
-    text: "Понять, почему после расставания остаются обида, тревога, вина или тоска.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Посмотреть на ситуацию иначе",
-    text: "Разобраться в произошедшем без постоянных обвинений себя или бывшего партнёра.",
+    icon: Home,
+    title: "Изменение привычного образа жизни",
+    text: "Привычный уклад, планы и быт меняются, и это требует сил.",
   },
   {
     icon: Brain,
-    title: "Понять, что вам сейчас нужно",
-    text: "Определить, что особенно беспокоит и на что стоит обратить внимание.",
+    title: "Накопившиеся эмоции и переживания",
+    text: "Обида, злость или вина могут накапливаться долгое время.",
+  },
+  {
+    icon: Compass,
+    title: "Неопределённость и тревога за будущее",
+    text: "Неизвестно, как сложится жизнь дальше, и это мешает расслабиться.",
+  },
+  {
+    icon: Scale,
+    title: "Необходимость принимать сложные решения",
+    text: "Приходится решать вопросы жилья, финансов и, возможно, детей.",
+  },
+  {
+    icon: Wind,
+    title: "Эмоциональное напряжение и усталость",
+    text: "Долгое напряжение истощает и мешает восстанавливаться.",
+  },
+];
+
+// Block 4 — how a psychologist can help (vertical list with accents)
+const helpDirections = [
+  {
+    icon: Compass,
+    title: "Разобраться в своих чувствах и переживаниях",
+    text: "Понять, что именно с вами происходит и почему это так отзывается.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Справляться с тревогой, злостью и обидой",
+    text: "Найти способы проживать тяжёлые эмоции без ущерба для себя.",
+  },
+  {
+    icon: Wind,
+    title: "Снизить эмоциональное напряжение",
+    text: "Меньше напряжения — больше сил на повседневные дела и близких.",
   },
   {
     icon: Sun,
-    title: "Найти следующие шаги",
-    text: "Обсудить, что может помочь вам справляться с переживаниями и двигаться дальше.",
+    title: "Восстановить уверенность в себе",
+    text: "Вернуть ощущение опоры и веру в собственные силы.",
+  },
+  {
+    icon: Brain,
+    title: "Найти внутреннюю опору и адаптироваться к новой жизни",
+    text: "Привыкнуть к изменениям и почувствовать себя увереннее в новой ситуации.",
   },
 ];
 
@@ -90,26 +104,26 @@ const steps = [
   {
     num: "01",
     title: "Расскажете о своей ситуации",
-    text: "Вы сможете поделиться тем, что произошло и что беспокоит вас сейчас.",
+    text: "Вы сможете поделиться тем, что происходит и что беспокоит вас сейчас.",
   },
   {
     num: "02",
-    title: "Разберётесь в переживаниях",
-    text: "Психолог поможет лучше понять ваши чувства и причины беспокойства.",
+    title: "Разберётесь в основных сложностях",
+    text: "Психолог поможет разобраться в ситуации и определить, что даётся труднее всего.",
   },
   {
     num: "03",
-    title: "Обсудите, что делать дальше",
-    text: "Вместе вы определите, какие шаги могут помочь именно в вашей ситуации.",
+    title: "Наметите дальнейшие шаги",
+    text: "Вместе вы определите, что может помочь восстановиться и двигаться дальше.",
   },
 ];
 
 // Block 6 — community principles
 const principles = [
-  { icon: Users, text: "Индивидуальные онлайн-консультации" },
-  { icon: Clock, text: "Внимательное отношение к вашей ситуации" },
-  { icon: Heart, text: "Без осуждения и навязанных решений" },
-  { icon: Lock, text: "Возможность получить поддержку, не выходя из дома" },
+  { icon: Users, text: "Подберём психолога под ваш запрос и ситуацию" },
+  { icon: ShieldCheck, text: "Профессиональный подход и опытные специалисты" },
+  { icon: Lock, text: "Конфиденциальность и бережное отношение" },
+  { icon: Clock, text: "Индивидуальные онлайн-консультации из любой точки России" },
 ];
 
 // Block 8 — how to sign up (3 steps)
@@ -207,57 +221,48 @@ function AppRasstavanie() {
           </a>
           <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
             <div className="text-[13px] md:text-[13px] text-muted hidden lg:block mr-3">
-              Консультация психолога
+              Психолог после развода — онлайн
             </div>
             <a
               href={TG_LINK}
-              aria-label="Telegram-бот"
-              data-event="telegram-click"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать нам в Telegram"
               className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
               <Send className="h-5 w-5" strokeWidth={1.5} />
-            </a>
-            <a
-              href={INSTAGRAM_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
-            >
-              <Instagram className="h-5 w-5" strokeWidth={1.5} />
             </a>
           </div>
         </div>
       </header>
 
       <main>
-        {/* 1. Hero — «Это про меня, здесь мне могут помочь» */}
+        {/* 1. Hero */}
         <section ref={heroRef} className="hero-section relative overflow-hidden py-12 md:py-16">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-[6%] items-center">
             <div className="order-1 md:order-1 reveal">
               <Eyebrow className="hidden md:block">Пространство психологии</Eyebrow>
               <h1 className="text-[32px] md:text-[56px] leading-[1.15] my-4 md:my-5">
-                Отношения закончились. Почему внутри всё ещё неспокойно?
+                Психолог после развода — онлайн
               </h1>
               <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
-                Вы можете скучать, злиться, винить себя или чувствовать пустоту.
-              </p>
-              <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
-                Даже если расставание было вашим решением, переживания не всегда проходят сразу.
-                На индивидуальной консультации психолог поможет разобраться в чувствах и понять, как двигаться дальше.
+                Поможем пережить развод, справиться с душевной болью и вернуть уверенность в себе.
               </p>
               <div className="flex flex-col items-start gap-2.5 text-base md:text-[16px] text-deep mb-5">
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 shrink-0" /> Онлайн · 60 минут
+                  <Clock className="w-4 h-4 shrink-0" /> Онлайн — 60 минут
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CircleDollarSign className="w-4 h-4 shrink-0" /> Стоимость консультации — <span className="font-sans font-semibold tabular-nums tracking-normal">19</span> долларов
+                  <RussianRuble className="w-4 h-4 shrink-0" /> Стоимость — <span className="font-sans font-semibold tabular-nums tracking-normal">1 500 ₽</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 shrink-0" /> Не почувствуете пользы — вернём деньги
+                  <ShieldCheck className="w-4 h-4 shrink-0" /> Не почувствуете пользу — вернём деньги
                 </span>
               </div>
               <CTAButton onOpenForm={openForm}>Записаться на консультацию</CTAButton>
+              <p className="text-sm md:text-[14px] text-muted mt-3 leading-[1.5]">
+                Оставьте заявку, и мы свяжемся с вами, чтобы согласовать удобное время.
+              </p>
             </div>
             <div className="image-frame order-2 md:order-2 h-[380px] md:h-[560px] bg-[#c8e4e4] overflow-hidden reveal reveal-delay-1">
               <img
@@ -271,14 +276,14 @@ function AppRasstavanie() {
           </div>
         </section>
 
-        {/* 2. Знакомы ли вам эти состояния? */}
+        {/* 2. Узнаёте себя? */}
         <section className="editorial-section relative overflow-hidden bg-paper py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 max-w-[700px] mx-auto text-center">
               Узнаёте себя?
             </h2>
             <p className="text-base md:text-[18px] text-muted mb-10 leading-[1.7] max-w-[700px] mx-auto text-center">
-              После расставания бывает по-разному. Возможно, что-то из этого вам знакомо.
+              После развода бывает по-разному. Возможно, что-то из этого вам знакомо.
             </p>
             <div className="grid sm:grid-cols-2 gap-3.5">
               {states.map((s, i) => (
@@ -295,20 +300,20 @@ function AppRasstavanie() {
               ))}
             </div>
             <p className="font-sans text-[24px] md:text-[30px] font-semibold leading-[1.4] text-deep mt-10 max-w-[860px] mx-auto text-center">
-              Возможно, вам знакомо сразу несколько таких чувств. Необязательно справляться с ними в одиночку.
+              Даже если решение о разводе приняли вы сами, пережить этот период бывает непросто.
             </p>
           </div>
         </section>
 
-        {/* 3. Почему так сложно отпустить прошлые отношения? */}
+        {/* 3. Почему после развода так трудно восстановиться? */}
         <section className="reasons-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-                Почему после расставания так трудно успокоиться?
+                Почему после развода так трудно восстановиться?
               </h2>
               <p className="text-base md:text-[18px] text-muted mt-4">
-                Даже когда отношения закончились, чувства не исчезают сразу. И это может происходить по разным причинам.
+                Развод — это большие перемены. Восстановлению могут мешать разные причины.
               </p>
             </div>
             <div className="grid sm:grid-cols-2 gap-3.5 mt-10">
@@ -331,12 +336,12 @@ function AppRasstavanie() {
           </div>
         </section>
 
-        {/* 4. Чем может быть полезна консультация психолога? */}
+        {/* 4. Чем поможет психолог? */}
         <section className="help-section relative overflow-hidden bg-paper py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-                Чем может помочь консультация психолога?
+                Чем поможет психолог?
               </h2>
               <p className="text-base md:text-[18px] text-muted mt-4">
                 На консультации можно спокойно поговорить о том, что вас беспокоит, и вместе со специалистом разобраться в ситуации.
@@ -364,15 +369,15 @@ function AppRasstavanie() {
           </div>
         </section>
 
-        {/* 5. Что вас ждёт на консультации? — 3 шага */}
+        {/* 5. Как проходит консультация? — 3 шага */}
         <section className="steps-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-                Что вас ждёт на консультации?
+                Как проходит консультация?
               </h2>
               <p className="text-base md:text-[18px] text-muted mt-4">
-                Это индивидуальный разговор с психологом. Вам не нужно специально готовиться или подбирать правильные слова.
+                Во время первой консультации психолог поможет разобраться в ситуации, определить основные сложности и наметить дальнейшие шаги. Вам не нужно специально готовиться или подбирать правильные слова.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-3.5 mt-10">
@@ -400,7 +405,7 @@ function AppRasstavanie() {
           </div>
         </section>
 
-        {/* 6. Как мы можем вам помочь — сообщество */}
+        {/* 6. Сообщество «Пространство психологии» */}
         <section className="portrait-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-[7%] items-center">
             <div className="image-frame h-[340px] md:h-[500px] bg-[#bedede] overflow-hidden">
@@ -416,9 +421,8 @@ function AppRasstavanie() {
                 Пространство психологии
               </h2>
               <p className="text-base md:text-[18px] text-muted mb-4 leading-[1.6]">
-                «Пространство психологии» — место, где можно получить психологическую поддержку, когда в жизни становится непросто.
-                Мы помогаем людям разобраться в переживаниях, отношениях и сложных жизненных ситуациях.
-                Вы можете говорить о своих чувствах открыто, без страха осуждения.
+                «Пространство психологии» — сообщество психологов. Мы поможем пережить развод и справиться с переживаниями,
+                которые возникают в этот непростой период. Подберём специалиста, который подойдёт именно вам.
               </p>
               <p className="font-sans text-[20px] md:text-[24px] font-semibold leading-[1.4] text-deep mb-4">
                 Что важно в нашей работе
@@ -444,20 +448,20 @@ function AppRasstavanie() {
         <section className="price-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[760px] mx-auto px-6 text-center">
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-              Первый шаг к пониманию себя
+              Стоимость консультации
             </h2>
             <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] reveal">
               <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[58px] md:text-[64px] leading-[1.1] text-deep my-4">
-                19 $
+                1 500 ₽
               </div>
               <p className="font-sans text-2xl md:text-2xl font-semibold text-ink mb-2">
-                Стоимость консультации — <span className="font-sans font-semibold tabular-nums tracking-normal">19</span> долларов
+                Стоимость первой консультации — <span className="font-sans font-semibold tabular-nums tracking-normal">1 500</span> ₽
               </p>
               <p className="text-base md:text-[18px] text-muted mb-7">
                 Индивидуальная онлайн-консультация с психологом. 60 минут, чтобы спокойно поговорить о вашей ситуации,
-                разобраться в чувствах и обсудить возможные следующие шаги.
+                разобраться в переживаниях и обсудить возможные следующие шаги.
               </p>
-              <CTAButton onOpenForm={openForm}>Записаться за 19 $</CTAButton>
+              <CTAButton onOpenForm={openForm}>Записаться на консультацию</CTAButton>
             </div>
             <div className="mt-6 flex gap-4 text-left bg-sage p-7 md:p-8 items-start">
               <ShieldCheck className="w-8 h-8 text-deep shrink-0 mt-1" />
@@ -507,16 +511,15 @@ function AppRasstavanie() {
             <div>
               <Eyebrow className="text-leaf">Ваш следующий шаг</Eyebrow>
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 text-white">
-                Необязательно переживать расставание в одиночку
+                Необязательно переживать развод в одиночку
               </h2>
               <p className="text-[17px] md:text-[18px] text-[#b8d8d8] mb-7 max-w-[520px] leading-[1.6]">
-                Возможно, вы уже многое перепробовали, чтобы почувствовать себя лучше.
-                Если переживания продолжают беспокоить, вы можете обсудить их с психологом.
-                Иногда первый шаг — просто рассказать о том, что происходит внутри.
+                Независимо от того, кто принял решение о разводе, вы можете обратиться за психологической поддержкой
+                и постепенно восстановить эмоциональное равновесие.
               </p>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[16px] text-[#b8d8d8] mb-7">
                 <span className="inline-flex items-center gap-1.5">
-                  Онлайн · 60 минут · 19 $
+                  Онлайн · 60 минут · 1 500 ₽
                 </span>
               </div>
               <CTAButton
@@ -542,7 +545,17 @@ function AppRasstavanie() {
       <footer className="bg-darkdeep text-[#8db8b8] text-[13px] md:text-[13px] py-6 pb-28">
         <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col sm:flex-row sm:justify-between gap-2">
           <span>© Пространство психологии</span>
-          <span>Консультация психолога · 60 минут онлайн · 19 $</span>
+          <span className="flex flex-col sm:flex-row gap-1 sm:gap-4">
+            <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
+            <a
+              href={TG_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#b8d8d8] underline underline-offset-2 hover:text-white transition-colors"
+            >
+              Написать нам в Telegram
+            </a>
+          </span>
         </div>
       </footer>
 
@@ -564,12 +577,12 @@ function AppRasstavanie() {
 
       {formOpen && <BookingForm onClose={() => setFormOpen(false)} />}
 
-      {/* Analytics: Meta Pixel — PageView in index.html, ViewContent on load, Lead on Telegram click (NOT Purchase). Purchase fires only after confirmed payment, which happens off-site in Telegram; if server-side confirmation becomes available, fire fbq('track','Purchase',{value:19,currency:'USD'}) from that callback. */}
+      {/* Analytics: Meta Pixel — PageView in index.html, ViewContent on load, Lead on sign-up click (NOT Purchase). Purchase fires only after confirmed payment, which happens off-site; if server-side confirmation becomes available, fire fbq('track','Purchase',{value:1500,currency:'RUB'}) from that callback. */}
       <script
         dangerouslySetInnerHTML={{
           __html: `
         if (typeof fbq !== 'undefined') {
-          fbq('track', 'ViewContent', { content_name: 'Rasstavanie', value: 19, currency: 'USD' });
+          fbq('track', 'ViewContent', { content_name: 'Rasstavanie', value: 1500, currency: 'RUB' });
           document.querySelectorAll('[data-event="telegram-click"]').forEach(function(el){
             el.addEventListener('click', function(){ fbq('track', 'Lead', { content_name: 'Rasstavanie' }); });
           });
