@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0a3d3c;
+  background: #f2f8f8;
+  font-family: 'Manrope', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f2f8f8; color: #2d5554; font-size: 18px; line-height: 1.7; font-weight: 400; }
+
+h1 { color: #0a3d3c; font-family: 'Manrope', Arial, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+h2 { color: #0a3d3c; font-family: 'Manrope', Arial, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+h3 { color: #0a3d3c; font-family: 'Manrope', Arial, sans-serif; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+p { text-wrap: pretty; }
+
+.hero-section {
+  background: radial-gradient(circle at 78% 26%, rgba(168,220,220,.7), transparent 34%), linear-gradient(130deg, #f2f8f8 0%, #e8f4f4 58%, #d0eded 100%);
+}
+.hero-section::before, .portrait-section::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: url('https://images.pexels.com/photos/10596669/pexels-photo-10596669.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') center/cover;
+  opacity: .08;
+  filter: blur(1px) saturate(.7);
+  pointer-events: none;
+}
+.hero-section::before { top: -150px; left: -100px; transform: rotate(-12deg); }
+.portrait-section::before { top: 15%; right: -130px; }
+
+.image-frame { box-shadow: 18px 22px 0 rgba(74,157,156,.16); border-radius: 3px 42px 3px 42px; }
+.image-frame img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.image-frame:hover img { transform: scale(1.035); filter: saturate(.9); }
+
+.botanical-card, .step-card, .reason-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.botanical-card:hover, .step-card:hover, .reason-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(10,61,60,.1); border-color: #4a9d9c; }
+
+.reasons-section { background: linear-gradient(135deg, #d0eded 0%, #f2f8f8 72%); }
+.help-section { background: linear-gradient(135deg, #e8f4f4 0%, #f2f8f8 100%); }
+.steps-section { background: linear-gradient(120deg, #e8f4f4 0%, #d0eded 100%); }
+.price-section { background: linear-gradient(135deg, #a8dcdc 0%, #d0eded 52%, #e8f4f4 100%); }
+
+.reveal { animation: fadeInUp .65s ease-out both; }
+.reveal-delay-1 { animation-delay: .1s; }
+.reveal-delay-2 { animation-delay: .2s; }
+.reveal-delay-3 { animation-delay: .3s; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+::selection { background: #4a9d9c; color: #fff; }
+
+/* Bolt platform "Made in Bolt" badge — pin it to the very bottom and below our floating CTA so it never overlaps interactive elements. */
+body > [style*="position: fixed"][style*="bottom"],
+body > [style*="position:fixed"][style*="bottom"],
+body > a[href*="bolt.new"][style*="fixed"],
+body > a[href*="bolt.host"][style*="fixed"],
+body > div > a[href*="bolt.new"],
+body > div > a[href*="bolt.host"],
+body > [class*="bolt"],
+body > [id*="bolt"],
+iframe[src*="bolt"] {
+  bottom: 0 !important;
+  z-index: 30 !important;
+  pointer-events: auto;
+}
+
+/* Extra safety: on small screens give the page breathing room so the floating CTA and badge don't cover content. */
+@media (max-width: 640px) {
+  body { padding-bottom: 120px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .hero-section::before, .portrait-section::before { width: 220px; height: 220px; opacity: .06; }
+  .image-frame { box-shadow: 10px 14px 0 rgba(74,157,156,.15); border-radius: 3px 28px 3px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
