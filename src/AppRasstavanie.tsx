@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, CircleDollarSign, Wind, TrendingDown, Brain, Sun } from "lucide-react";
+import { BookingForm } from "./BookingForm";
 
 const TG_LINK = "https://t.me/prostranstvopsihologii1_bot";
 const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo.psihologii/";
@@ -144,30 +145,35 @@ function CTAButton({
   children,
   variant = "deep",
   className = "",
+  onOpenForm,
 }: {
   children: ReactNode;
   variant?: "deep" | "outline";
   className?: string;
+  onOpenForm: () => void;
 }) {
   const base =
     variant === "deep"
       ? "bg-deep hover:bg-ink text-white shadow-[0_8px_24px_#0d6e6c40] hover:shadow-[0_12px_30px_#0a3d3c50]"
       : "bg-transparent border-2 border-deep text-deep hover:bg-deep hover:text-white";
   return (
-    <a
-      href={TG_LINK}
+    <button
+      type="button"
+      onClick={onOpenForm}
       data-event="telegram-click"
       className={`group inline-flex items-center justify-center gap-3 ${base} no-underline px-7 py-4 text-base md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep ${className}`}
     >
       {children}
       <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-    </a>
+    </button>
   );
 }
 
 function AppRasstavanie() {
   const heroRef = useRef<HTMLElement>(null);
   const [showSticky, setShowSticky] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const openForm = () => setFormOpen(true);
 
   useEffect(() => {
     const onScroll = () => {
@@ -251,7 +257,7 @@ function AppRasstavanie() {
                   <ShieldCheck className="w-4 h-4 shrink-0" /> Не почувствуете пользы — вернём деньги
                 </span>
               </div>
-              <CTAButton>Записаться на консультацию</CTAButton>
+              <CTAButton onOpenForm={openForm}>Записаться на консультацию</CTAButton>
             </div>
             <div className="image-frame order-2 md:order-2 h-[380px] md:h-[560px] bg-[#c8e4e4] overflow-hidden reveal reveal-delay-1">
               <img
@@ -389,7 +395,7 @@ function AppRasstavanie() {
               Здесь вас не будут осуждать или решать за вас. Вы сможете спокойно поговорить о том, что для вас важно.
             </p>
             <div className="text-center mt-10">
-              <CTAButton variant="outline">Записаться на консультацию</CTAButton>
+              <CTAButton variant="outline" onOpenForm={openForm}>Записаться на консультацию</CTAButton>
             </div>
           </div>
         </section>
@@ -451,7 +457,7 @@ function AppRasstavanie() {
                 Индивидуальная онлайн-консультация с психологом. 60 минут, чтобы спокойно поговорить о вашей ситуации,
                 разобраться в чувствах и обсудить возможные следующие шаги.
               </p>
-              <CTAButton>Записаться за 19 $</CTAButton>
+              <CTAButton onOpenForm={openForm}>Записаться за 19 $</CTAButton>
             </div>
             <div className="mt-6 flex gap-4 text-left bg-sage p-7 md:p-8 items-start">
               <ShieldCheck className="w-8 h-8 text-deep shrink-0 mt-1" />
@@ -490,7 +496,7 @@ function AppRasstavanie() {
               ))}
             </div>
             <div className="text-center mt-10">
-              <CTAButton>Записаться на консультацию</CTAButton>
+              <CTAButton onOpenForm={openForm}>Записаться на консультацию</CTAButton>
             </div>
           </div>
         </section>
@@ -516,6 +522,7 @@ function AppRasstavanie() {
               <CTAButton
                 variant="outline"
                 className="border-white text-white hover:bg-white hover:!text-deep"
+                onOpenForm={openForm}
               >
                 Записаться на консультацию
               </CTAButton>
@@ -539,10 +546,11 @@ function AppRasstavanie() {
         </div>
       </footer>
 
-      <a
-        href={TG_LINK}
-        aria-label="Записаться через Telegram"
+      <button
+        type="button"
+        onClick={openForm}
         data-event="telegram-click"
+        aria-label="Записаться на консультацию"
         className={`fixed left-3 right-3 bottom-[60px] md:left-auto md:right-6 md:bottom-[72px] z-40 inline-flex items-center justify-center gap-2 bg-cream text-deep hover:bg-white no-underline px-5 py-3.5 text-base md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:-translate-y-0.5 md:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep ${
           showSticky
             ? "opacity-100 translate-y-0 pointer-events-auto"
@@ -552,7 +560,7 @@ function AppRasstavanie() {
         <Send className="w-4 h-4" />
         Записаться на консультацию
         <ArrowUpRight className="w-4 h-4" />
-      </a>
+      </button>
 
       {/* Analytics: Meta Pixel — PageView in index.html, ViewContent on load, Lead on Telegram click (NOT Purchase). Purchase fires only after confirmed payment, which happens off-site in Telegram; if server-side confirmation becomes available, fire fbq('track','Purchase',{value:19,currency:'USD'}) from that callback. */}
       <script
