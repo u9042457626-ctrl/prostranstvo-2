@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, Wind, Brain, Sun, Home, Scale, RussianRuble } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
-const TG_LINK = "https://t.me/prostranstvopsihologii1_bot";
+const TG_LINK = "https://t.me/prostranstvo_psihologii";
 
 const heroImg =
   "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
