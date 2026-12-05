@@ -211,12 +211,18 @@ function AppRasstavanie() {
               {states.map((s, i) => (
                 <article
                   key={s.text}
-                  className={`botanical-card bg-cream p-6 md:p-8 border border-line reveal reveal-delay-${(i % 3) + 1}`}
+                  className={`botanical-card relative bg-cream p-6 md:p-8 pt-7 border border-line reveal reveal-delay-${(i % 3) + 1}`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage text-deep mb-3">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-4 right-5 font-sans text-[40px] md:text-[48px] font-bold leading-none text-deep/15 tabular-nums select-none"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage text-deep mb-4">
                     <s.icon className="w-5 h-5" strokeWidth={1.5} />
                   </span>
-                  <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6]">{s.text}</p>
+                  <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6] pr-8">{s.text}</p>
                 </article>
               ))}
             </div>
@@ -237,14 +243,14 @@ function AppRasstavanie() {
                 На консультации можно спокойно поговорить о том, что вас беспокоит, и вместе со специалистом разобраться в ситуации.
               </p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mt-10">
+            <div className="mt-10 grid gap-3 max-w-[820px] mx-auto">
               {helpDirections.map((d, i) => (
                 <article
                   key={d.text}
-                  className={`help-item bg-cream p-6 md:p-7 border border-line rounded-[3px] reveal reveal-delay-${(i % 3) + 1}`}
+                  className={`help-item flex items-center gap-4 md:gap-5 bg-paper border border-line border-l-4 border-l-olive rounded-[3px] px-5 md:px-7 py-4.5 md:py-5 reveal reveal-delay-${(i % 3) + 1}`}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sage text-deep mb-3">
-                    <d.icon className="w-5 h-5" strokeWidth={1.5} />
+                  <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage text-deep">
+                    <d.icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
                   </span>
                   <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6]">{d.text}</p>
                 </article>
