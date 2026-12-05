@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, Wind, Brain, Sun, Home, RussianRuble, Activity, Flame, BatteryLow, Sunrise, Sprout } from "lucide-react";
+import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, Wind, Sun, RussianRuble, Sunrise, Sprout } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const TG_LINK = "https://t.me/prostranstvo_psihologii";
@@ -14,12 +14,12 @@ const finalImg =
 
 // Block 2 — states (recognising the problem)
 const states = [
-  { icon: Activity, text: "После развода вы постоянно испытываете внутреннее напряжение." },
-  { icon: Flame, text: "Накопилось много злости, обиды или чувства вины." },
-  { icon: Compass, text: "Будущее вызывает тревогу и неопределённость." },
-  { icon: BatteryLow, text: "Не хватает сил и желания что-либо делать." },
-  { icon: Home, text: "Сложно привыкнуть к изменившейся жизни." },
-  { icon: Brain, text: "Эмоции мешают заниматься повседневными делами." },
+  "После развода вы постоянно испытываете внутреннее напряжение.",
+  "Накопилось много злости, обиды или чувства вины.",
+  "Будущее вызывает тревогу и неопределённость.",
+  "Не хватает сил и желания что-либо делать.",
+  "Сложно привыкнуть к изменившейся жизни.",
+  "Эмоции мешают заниматься повседневными делами.",
 ];
 
 // Block 4 — how a psychologist can help
@@ -210,7 +210,7 @@ function AppRasstavanie() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {states.map((s, i) => (
                 <article
-                  key={s.text}
+                  key={s}
                   className={`botanical-card relative bg-cream p-6 md:p-8 pt-7 border border-line reveal reveal-delay-${(i % 3) + 1}`}
                 >
                   <span
@@ -219,10 +219,7 @@ function AppRasstavanie() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage text-deep mb-4">
-                    <s.icon className="w-5 h-5" strokeWidth={1.5} />
-                  </span>
-                  <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6] pr-8">{s.text}</p>
+                  <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6] pr-8">{s}</p>
                 </article>
               ))}
             </div>
