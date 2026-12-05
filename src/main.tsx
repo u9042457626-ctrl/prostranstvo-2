@@ -6,6 +6,29 @@ import './index.css';
 
 const isThankYouPage = window.location.pathname.replace(/\/+$/, '') === '/thank-you';
 
+type YandexMetrika = (counterId: number, method: string, ...args: unknown[]) => void;
+
+const trackYandexRoute = (() => {
+  let lastUrl = window.location.href;
+  return () => {
+    const currentUrl = window.location.href;
+    if (currentUrl === lastUrl) return;
+    lastUrl = currentUrl;
+    const ym = (window as Window & { ym?: YandexMetrika }).ym;
+    ym?.(114891582, 'hit', currentUrl);
+  };
+})();
+
+window.addEventListener('popstate', trackYandexRoute);
+
+(['pushState', 'replaceState'] as const).forEach((method) => {
+  const originalMethod = window.history[method];
+  window.history[method] = ((...args: Parameters<History[typeof method]>) => {
+    originalMethod.apply(window.history, args);
+    trackYandexRoute();
+  }) as History[typeof method];
+});
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {isThankYouPage ? <ThankYou /> : <AppRasstavanie />}
