@@ -48,18 +48,19 @@ export function ThankYou() {
             <p className="text-base md:text-[18px] text-muted leading-[1.6] mb-8">
               Мы свяжемся с вами в ближайшее время, чтобы согласовать удобное время консультации с психологом.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 text-base md:text-[16px] text-deep mb-8">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-4 h-4 shrink-0" /> Онлайн — 60 минут
-              </span>
-              <span className="hidden sm:inline text-muted">·</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold">
-                <RussianRuble className="w-4 h-4 shrink-0" /> Стоимость — <span className="font-sans font-bold tabular-nums tracking-normal">1 500 ₽</span>
-              </span>
-              <span className="hidden sm:inline text-muted">·</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold">
-                <ShieldCheck className="w-4 h-4 shrink-0" /> Не почувствуете пользу — вернём деньги
-              </span>
+            <div className="grid gap-2.5 max-w-[440px] mx-auto text-left mb-8">
+              <div className="flex items-center gap-3 bg-cream border border-line rounded-[3px] px-4 py-3 text-base md:text-[16px] text-deep">
+                <Clock className="w-5 h-5 shrink-0" />
+                <span>Онлайн — 60 минут</span>
+              </div>
+              <div className="flex items-center gap-3 bg-cream border border-line rounded-[3px] px-4 py-3 text-base md:text-[16px] text-deep font-semibold">
+                <RussianRuble className="w-5 h-5 shrink-0" />
+                <span>Стоимость — <span className="font-sans font-bold tabular-nums tracking-normal">1 500 ₽</span></span>
+              </div>
+              <div className="flex items-center gap-3 bg-cream border border-line rounded-[3px] px-4 py-3 text-base md:text-[16px] text-deep font-semibold">
+                <ShieldCheck className="w-5 h-5 shrink-0" />
+                <span>Не почувствуете пользу — вернём деньги</span>
+              </div>
             </div>
             <a
               href="/"
