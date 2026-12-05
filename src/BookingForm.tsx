@@ -74,6 +74,10 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
       }
 
       setStatus("success");
+      // Redirect happens only after the request was saved successfully
+      setTimeout(() => {
+        window.location.assign("/thank-you");
+      }, 1200);
     } catch {
       setStatus("error");
     }
