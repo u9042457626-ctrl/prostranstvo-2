@@ -122,6 +122,26 @@ function AppRasstavanie() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const scrollToHash = () => {
+      const targetId = window.location.hash.slice(1);
+      if (!targetId) return;
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+
+    window.addEventListener("hashchange", scrollToHash);
+    if (document.readyState === "complete") {
+      window.requestAnimationFrame(scrollToHash);
+    } else {
+      window.addEventListener("load", scrollToHash, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("hashchange", scrollToHash);
+      window.removeEventListener("load", scrollToHash);
+    };
+  }, []);
+
   return (
     <div id="top" className="min-h-screen bg-bg text-ink">
       <header className="relative md:sticky md:top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md py-2.5 md:py-4">
