@@ -67,6 +67,7 @@ Deno.serve(async (req: Request) => {
       `Телефон: ${phone.trim()}`,
       `Способ связи: ${methodLabel}`,
     ];
+    lines.push("📍 Источник: Развод");
     if (typeof comment === "string" && comment.trim()) {
       lines.push(`Комментарий: ${comment.trim()}`);
     }
