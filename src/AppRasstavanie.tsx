@@ -230,7 +230,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 3. Чем поможет психолог? */}
-        <section className="help-section relative overflow-hidden bg-paper py-14 md:py-24">
+        <section id="help" className="help-section relative overflow-hidden bg-paper py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
@@ -263,7 +263,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 4. Как проходит консультация? — 4 этапа */}
-        <section className="steps-section relative overflow-hidden py-14 md:py-24">
+        <section id="consultation" className="steps-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
@@ -337,7 +337,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 6. Стоимость консультации */}
-        <section className="price-section relative overflow-hidden py-14 md:py-24">
+        <section id="price" className="price-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[760px] mx-auto px-6 text-center">
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
               Стоимость консультации
@@ -368,7 +368,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 7. Как записаться на консультацию? */}
-        <section className="soft-section relative overflow-hidden bg-cream py-14 md:py-24">
+        <section id="booking" className="soft-section relative overflow-hidden bg-cream py-14 md:py-24">
           <div className="w-full max-w-[900px] mx-auto px-6">
             <div className="text-center">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
