@@ -1,0 +1,2 @@
+[functions.notify-consultation-request]
+verify_jwt = false

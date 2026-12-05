@@ -50,6 +50,29 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
           comment: comment.trim() || null,
         });
       if (error) throw error;
+
+      // Best effort: notify via Telegram without blocking the success screen
+      try {
+        await fetch(
+          `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/notify-consultation-request`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+            },
+            body: JSON.stringify({
+              name: name.trim(),
+              phone: phone.trim(),
+              comment: comment.trim() || null,
+              contact_method: method,
+            }),
+          },
+        );
+      } catch {
+        // notification failure should not affect the user flow
+      }
+
       setStatus("success");
     } catch {
       setStatus("error");
