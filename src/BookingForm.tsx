@@ -75,6 +75,7 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
             <h3 className="text-[24px] md:text-[28px] leading-[1.25] m-0">Запись на консультацию</h3>
             <p className="text-base md:text-[16px] text-muted mt-1.5 mb-0 leading-[1.6]">
               Оставьте заявку — мы свяжемся с вами и подберём удобное время.
+              Стоимость первой консультации — <span className="font-semibold text-deep">1 500 ₽</span>, 60 минут, онлайн.
             </p>
           </div>
           <button
