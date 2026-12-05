@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, Wind, Sun, RussianRuble, Sunrise, Sprout } from "lucide-react";
+import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Heart, Lock, RussianRuble } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const TG_LINK = "https://t.me/prostranstvo_psihologii";
@@ -24,12 +24,12 @@ const states = [
 
 // Block 4 — how a psychologist can help
 const helpDirections = [
-  { icon: Wind, text: "Справиться с тревогой и внутренним напряжением." },
-  { icon: Compass, text: "Разобраться в своих чувствах и переживаниях." },
-  { icon: Heart, text: "Научиться справляться с обидой, злостью и чувством вины." },
-  { icon: Sun, text: "Вернуть уверенность в себе." },
-  { icon: Sunrise, text: "Перестать бояться будущего." },
-  { icon: Sprout, text: "Постепенно адаптироваться к новой жизни." },
+  "Справиться с тревогой и внутренним напряжением.",
+  "Разобраться в своих чувствах и переживаниях.",
+  "Научиться справляться с обидой, злостью и чувством вины.",
+  "Вернуть уверенность в себе.",
+  "Перестать бояться будущего.",
+  "Постепенно адаптироваться к новой жизни.",
 ];
 
 // Block 5 — what to expect on the consultation (4 steps)
@@ -243,13 +243,16 @@ function AppRasstavanie() {
             <div className="mt-10 grid gap-3 max-w-[820px] mx-auto">
               {helpDirections.map((d, i) => (
                 <article
-                  key={d.text}
-                  className={`help-item flex items-center gap-4 md:gap-5 bg-paper border border-line border-l-4 border-l-olive rounded-[3px] px-5 md:px-7 py-4.5 md:py-5 reveal reveal-delay-${(i % 3) + 1}`}
+                  key={d}
+                  className={`help-item flex items-center gap-4 md:gap-5 bg-paper border border-line border-l-4 border-l-olive rounded-[3px] px-5 md:px-7 py-6 md:py-5 reveal reveal-delay-${(i % 3) + 1}`}
                 >
-                  <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage text-deep">
-                    <d.icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 flex h-11 w-11 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage font-sans text-base md:text-[15px] font-bold tabular-nums text-deep leading-none"
+                  >
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6]">{d.text}</p>
+                  <p className="text-base md:text-[17px] text-ink m-0 leading-[1.6]">{d}</p>
                 </article>
               ))}
             </div>
