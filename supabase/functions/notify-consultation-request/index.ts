@@ -1,3 +1,5 @@
+import { createClient } from "npm:@supabase/supabase-js@2";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
@@ -13,16 +15,27 @@ const METHOD_LABELS: Record<ContactMethod, string> = {
   call: "Звонок",
 };
 
+async function getTelegramConfig(): Promise<{ botToken: string; chatId: string } | null> {
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  const { data, error } = await supabase.rpc("get_telegram_config");
+  if (error || !data || data.length < 2) return null;
+  const botToken = data.find((s: { secret_name: string }) => s.secret_name === "TELEGRAM_BOT_TOKEN")?.secret_value;
+  const chatId = data.find((s: { secret_name: string }) => s.secret_name === "TELEGRAM_CHAT_ID")?.secret_value;
+  if (!botToken || !chatId) return null;
+  return { botToken, chatId };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 200, headers: corsHeaders });
   }
 
   try {
-    const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN");
-    const chatId = Deno.env.get("TELEGRAM_CHAT_ID");
-
-    if (!botToken || !chatId) {
+    const config = await getTelegramConfig();
+    if (!config) {
       return new Response(
         JSON.stringify({ error: "Telegram is not configured" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
@@ -59,11 +72,11 @@ Deno.serve(async (req: Request) => {
     }
     lines.push(`Отправлено: ${sentAt} (МСК)`);
 
-    const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    const response = await fetch(`https://api.telegram.org/bot${config.botToken}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        chat_id: chatId,
+        chat_id: config.chatId,
         text: lines.join("\n"),
       }),
     });
