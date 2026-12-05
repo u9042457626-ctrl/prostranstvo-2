@@ -313,7 +313,7 @@ function AppRasstavanie() {
                 Пространство психологии
               </h2>
               <p className="text-base md:text-[18px] text-muted mb-4 leading-[1.6]">
-                «Пространство психологии» — сообщество психологов, которые помогают людям справляться с эмоциональными
+                Мы — сообщество психологов, которые помогают людям справляться с эмоциональными
                 трудностями во время развода и после него.
               </p>
               <p className="font-sans text-[20px] md:text-[24px] font-semibold leading-[1.4] text-deep mb-4">
