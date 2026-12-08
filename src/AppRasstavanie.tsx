@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Send, ShieldCheck, Users, Heart, Lock, Check } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Send, ShieldCheck, Users, Heart, Lock, Check } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const TG_LINK = "https://t.me/prostranstvo_psihologii";
+const MAX_LINK = "https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE";
 
 const heroImg =
   "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
@@ -166,13 +167,13 @@ function AppRasstavanie() {
               Психолог после развода — онлайн
             </div>
             <a
-              href={TG_LINK}
+              href={MAX_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Написать нам в Telegram"
+              aria-label="Написать нам в MAX"
               className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
-              <Send className="h-5 w-5" strokeWidth={1.5} />
+              <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
             </a>
           </div>
         </div>
