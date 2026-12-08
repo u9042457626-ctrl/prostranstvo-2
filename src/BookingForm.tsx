@@ -95,7 +95,7 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-label="Запись на консультацию"
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-[520px] max-h-[92vh] overflow-y-auto bg-paper border border-line shadow-[0_22px_65px_#0a3d3c30] rounded-t-[6px] sm:rounded-[3px] p-6 md:p-8"
+        className="w-full sm:max-w-[520px] max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] overflow-y-auto overscroll-contain bg-paper border border-line shadow-[0_22px_65px_#0a3d3c30] rounded-t-[6px] sm:rounded-[3px] p-6 md:p-8"
       >
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
