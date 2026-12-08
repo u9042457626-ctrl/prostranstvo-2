@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Heart, Lock, RussianRuble } from "lucide-react";
+import { ArrowUpRight, Send, ShieldCheck, Users, Heart, Lock, Check } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const TG_LINK = "https://t.me/prostranstvo_psihologii";
@@ -192,13 +192,13 @@ function AppRasstavanie() {
               </p>
               <div className="flex flex-col items-start gap-2.5 text-base md:text-[16px] text-deep mb-5 bg-cream border border-line rounded-[3px] px-5 py-4">
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 shrink-0" /> Онлайн — 60 минут
+                  <Check className="w-4 h-4 shrink-0" /> Онлайн — 60 минут
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <RussianRuble className="w-4 h-4 shrink-0" /> Стоимость — <span className="font-sans font-bold tabular-nums tracking-normal">1 500 ₽</span>
+                  <Check className="w-4 h-4 shrink-0" /> Стоимость — <span className="font-sans font-bold tabular-nums tracking-normal">1 500 ₽</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 font-semibold">
-                  <ShieldCheck className="w-4 h-4 shrink-0" /> Не почувствуете пользу — вернём деньги
+                  <Check className="w-4 h-4 shrink-0" /> Не почувствуете пользу — вернём деньги
                 </span>
               </div>
               <CTAButton onOpenForm={openForm}>Записаться на консультацию</CTAButton>
