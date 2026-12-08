@@ -150,7 +150,7 @@ function AppRasstavanie() {
           <a href="#top" className="flex items-center gap-2 md:gap-3 no-underline text-ink min-w-0">
             <span className="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage">
               <img
-                src="/images/Минималистичныи_зеленыи_логотип_с_лотосом.webp"
+                src="/images/logo-header.webp"
                 alt="Логотип Пространства психологии"
                 className="h-full w-full object-cover"
               />
