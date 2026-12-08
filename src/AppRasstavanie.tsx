@@ -171,9 +171,10 @@ function AppRasstavanie() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в MAX"
-              className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
               <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
+              <span className="text-sm font-bold tracking-[0.02em]">MAX</span>
             </a>
           </div>
         </div>
