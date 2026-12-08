@@ -15,7 +15,7 @@ const CONTACT_OPTIONS: { id: ContactMethod; label: string; icon: typeof Send }[]
 type Status = "idle" | "sending" | "success" | "error";
 
 export function BookingForm({ onClose }: { onClose: () => void }) {
-  const [method, setMethod] = useState<ContactMethod>("telegram");
+  const [method, setMethod] = useState<ContactMethod>("max");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [comment, setComment] = useState("");
