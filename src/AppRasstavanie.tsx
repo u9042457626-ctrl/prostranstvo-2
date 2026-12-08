@@ -473,21 +473,35 @@ function AppRasstavanie() {
         </div>
       </footer>
 
-      <button
-        type="button"
-        onClick={openForm}
-        data-event="telegram-click"
-        aria-label="Записаться на консультацию"
-        className={`fixed left-3 right-3 bottom-[60px] md:left-auto md:right-6 md:bottom-[72px] z-40 inline-flex items-center justify-center gap-2 bg-cream text-deep hover:bg-white no-underline px-5 py-3.5 text-base md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:-translate-y-0.5 md:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep ${
+      <div
+        className={`fixed left-3 right-3 bottom-[60px] md:left-auto md:right-6 md:bottom-[72px] z-40 flex items-stretch gap-2 transition-all duration-300 ${
           showSticky
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-4 pointer-events-none md:opacity-100 md:translate-y-0 md:pointer-events-auto"
         }`}
       >
-        <Send className="w-4 h-4" />
-        Записаться на консультацию
-        <ArrowUpRight className="w-4 h-4" />
-      </button>
+        <button
+          type="button"
+          onClick={openForm}
+          data-event="telegram-click"
+          aria-label="Записаться на консультацию"
+          className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 bg-cream text-deep hover:bg-white no-underline px-3 py-3.5 text-[13px] leading-[1.25] md:px-5 md:text-[16px] md:leading-normal font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+        >
+          <Send className="w-4 h-4 shrink-0" />
+          <span>Записаться на консультацию</span>
+          <ArrowUpRight className="w-4 h-4 shrink-0" />
+        </button>
+        <a
+          href={MAX_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Открыть диалог в MAX"
+          className="md:hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[3px] bg-sage px-3 text-sm font-bold text-deep shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:bg-deep hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+        >
+          <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+          MAX
+        </a>
+      </div>
 
       {formOpen && <BookingForm onClose={() => setFormOpen(false)} />}
 
