@@ -9,7 +9,7 @@ const MAX_LINK = "https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3F
 const heroImg =
   "https://images.pexels.com/photos/11116485/pexels-photo-11116485.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 const communityImg =
-  "https://images.pexels.com/photos/19459028/pexels-photo-19459028.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
+  "https://images.pexels.com/photos/36837602/pexels-photo-36837602.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 const finalImg =
   "https://images.pexels.com/photos/40234896/pexels-photo-40234896.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 
@@ -325,7 +325,7 @@ function AppRasstavanie() {
             <div className="image-frame h-[340px] md:h-[500px] bg-[#dfe7df] overflow-hidden">
               <img
                 src={communityImg}
-                alt="Женщина на скамье у спокойного пейзажа"
+                alt="Спокойный интерьер с мягким светом, текстилем и растением"
                 loading="lazy"
                 className="w-full h-full object-cover"
               />
