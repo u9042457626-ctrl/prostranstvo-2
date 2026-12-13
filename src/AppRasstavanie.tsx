@@ -185,7 +185,6 @@ function AppRasstavanie() {
         <section ref={heroRef} className="hero-section relative overflow-hidden py-12 md:py-16">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-[6%] items-center">
             <div className="order-1 md:order-1 reveal">
-              <Eyebrow className="hidden md:block">Пространство психологии</Eyebrow>
               <h1 className="text-[32px] md:text-[56px] leading-[1.15] my-4 md:my-5">
                 Психолог после развода — онлайн
               </h1>
