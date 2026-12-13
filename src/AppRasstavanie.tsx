@@ -7,11 +7,11 @@ const TG_LINK = "https://t.me/prostranstvo_psihologii";
 const MAX_LINK = "https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE";
 
 const heroImg =
-  "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
+  "https://images.pexels.com/photos/11116485/pexels-photo-11116485.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 const communityImg =
-  "https://images.pexels.com/photos/7155948/pexels-photo-7155948.jpeg?auto=compress&cs=tinysrgb&h=900&w=1000";
+  "https://images.pexels.com/photos/19459028/pexels-photo-19459028.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 const finalImg =
-  "https://images.pexels.com/photos/14313678/pexels-photo-14313678.jpeg?auto=compress&cs=tinysrgb&h=900&w=700";
+  "https://images.pexels.com/photos/40234896/pexels-photo-40234896.jpeg?auto=compress&cs=tinysrgb&h=650&w=940";
 
 // Block 2 — states (recognising the problem)
 const states = [
@@ -91,7 +91,7 @@ function CTAButton({
 }) {
   const base =
     variant === "deep"
-      ? "bg-deep hover:bg-ink text-white shadow-[0_8px_24px_#0d6e6c40] hover:shadow-[0_12px_30px_#0a3d3c50]"
+      ? "bg-deep hover:bg-ink text-white shadow-[0_8px_24px_#355b5240] hover:shadow-[0_12px_30px_#233c3650]"
       : "bg-transparent border-2 border-deep text-deep hover:bg-deep hover:text-white";
   return (
     <button
@@ -155,9 +155,9 @@ function AppRasstavanie() {
                 className="h-full w-full object-cover"
               />
             </span>
-            <span className="font-sans text-[15px] sm:text-lg md:text-xl font-bold leading-tight truncate">
+            <span className="font-sans text-[15px] sm:text-lg md:text-xl font-bold leading-tight truncate text-deep">
               Пространство психологии
-              <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">
+              <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-rose2 mt-0.5">
                 Психологическое сообщество
               </span>
             </span>
@@ -208,7 +208,7 @@ function AppRasstavanie() {
                 Оставьте заявку, и мы свяжемся с вами, чтобы согласовать удобное время.
               </p>
             </div>
-            <div className="image-frame order-2 md:order-2 h-[380px] md:h-[560px] bg-[#c8e4e4] overflow-hidden reveal reveal-delay-1">
+            <div className="image-frame order-2 md:order-2 h-[380px] md:h-[560px] bg-[#e4ece5] overflow-hidden reveal reveal-delay-1">
               <img
                 src={heroImg}
                 alt="Женщина у окна в спокойной утренней обстановке"
@@ -322,7 +322,7 @@ function AppRasstavanie() {
         {/* 5. Сообщество «Пространство психологии» */}
         <section className="portrait-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-[7%] items-center">
-            <div className="image-frame h-[340px] md:h-[500px] bg-[#bedede] overflow-hidden">
+            <div className="image-frame h-[340px] md:h-[500px] bg-[#dfe7df] overflow-hidden">
               <img
                 src={communityImg}
                 alt="Женщина на скамье у спокойного пейзажа"
@@ -364,7 +364,7 @@ function AppRasstavanie() {
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
               Стоимость консультации
             </h2>
-            <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] reveal">
+            <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#263e3920] reveal">
               <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[58px] md:text-[64px] leading-[1.1] text-deep my-4">
                 1 500 ₽
               </div>
@@ -420,18 +420,18 @@ function AppRasstavanie() {
         </section>
 
         {/* 8. Финальный экран */}
-        <section className="final-section bg-deep text-white py-14 md:py-20">
+        <section className="final-section bg-darkdeep text-white py-14 md:py-20">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-[7%] items-center">
             <div>
               <Eyebrow className="text-leaf">Ваш следующий шаг</Eyebrow>
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 text-white">
                 Необязательно переживать развод в одиночку
               </h2>
-              <p className="text-[17px] md:text-[18px] text-[#b8d8d8] mb-7 max-w-[520px] leading-[1.6]">
+              <p className="text-[17px] md:text-[18px] text-[#d9e3dd] mb-7 max-w-[520px] leading-[1.6]">
                 Независимо от того, кто принял решение о разводе, вы можете обратиться за психологической поддержкой
                 и постепенно восстановить эмоциональное равновесие.
               </p>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[16px] text-[#b8d8d8] mb-7">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[16px] text-[#d9e3dd] mb-7">
                 <span className="inline-flex items-center gap-1.5">
                   Онлайн · 60 минут · 1 500 ₽ · Не почувствуете пользу — вернём деньги
                 </span>
@@ -444,7 +444,7 @@ function AppRasstavanie() {
                 Записаться на консультацию
               </CTAButton>
             </div>
-            <div className="image-frame h-[300px] md:h-[420px] bg-[#0a3d3c] overflow-hidden">
+            <div className="image-frame h-[300px] md:h-[420px] bg-[#233c36] overflow-hidden">
               <img
                 src={finalImg}
                 alt="Женщина идёт по осеннему парку в мягком свете"
@@ -456,7 +456,7 @@ function AppRasstavanie() {
         </section>
       </main>
 
-      <footer className="bg-darkdeep text-[#8db8b8] text-[13px] md:text-[13px] py-6 pb-28">
+      <footer className="bg-darkdeep text-[#a6b8ad] text-[13px] md:text-[13px] py-6 pb-28">
         <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col sm:flex-row sm:justify-between gap-2">
           <span>© Пространство психологии</span>
           <span className="flex flex-col sm:flex-row gap-1 sm:gap-4">
@@ -465,7 +465,7 @@ function AppRasstavanie() {
               href={TG_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#b8d8d8] underline underline-offset-2 hover:text-white transition-colors"
+              className="text-[#d9e3dd] underline underline-offset-2 hover:text-white transition-colors"
             >
               Написать нам в Telegram
             </a>
@@ -485,7 +485,7 @@ function AppRasstavanie() {
           onClick={openForm}
           data-event="telegram-click"
           aria-label="Записаться на консультацию"
-          className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 bg-cream text-deep hover:bg-white no-underline px-3 py-3.5 text-[13px] leading-[1.25] md:px-5 md:text-[16px] md:leading-normal font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+          className="min-w-0 flex-1 inline-flex items-center justify-center gap-2 bg-cream text-deep hover:bg-white no-underline px-3 py-3.5 text-[13px] leading-[1.25] md:px-5 md:text-[16px] md:leading-normal font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#233c3650] ring-1 ring-deep/30 transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
         >
           <Send className="w-4 h-4 shrink-0" />
           <span>Записаться на консультацию</span>
@@ -496,7 +496,7 @@ function AppRasstavanie() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Открыть диалог в MAX"
-          className="md:hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[3px] bg-sage px-3 text-sm font-bold text-deep shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:bg-deep hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+          className="md:hidden inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[3px] bg-sage px-3 text-sm font-bold text-deep shadow-[0_8px_30px_#233c3650] ring-1 ring-deep/30 transition-all duration-300 hover:bg-deep hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
         >
           <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
           MAX

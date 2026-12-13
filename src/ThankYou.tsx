@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft, Check, Clock, Send, ShieldCheck, RussianRuble } from "lucide-react";
+import { ArrowLeft, Check, Send } from "lucide-react";
 
 export function ThankYou() {
   useEffect(() => {
@@ -21,14 +21,14 @@ export function ThankYou() {
           <a href="/" className="flex items-center gap-2 md:gap-3 no-underline text-ink min-w-0">
             <span className="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage">
               <img
-                src="/images/Минималистичныи_зеленыи_логотип_с_лотосом.webp"
+                src="/images/logo-header.webp"
                 alt="Логотип Пространства психологии"
                 className="h-full w-full object-cover"
               />
             </span>
-            <span className="font-sans text-lg md:text-xl font-bold leading-tight truncate">
+            <span className="font-sans text-[15px] sm:text-lg md:text-xl font-bold leading-tight truncate text-deep">
               Пространство психологии
-              <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">
+              <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-rose2 mt-0.5">
                 Психологическое сообщество
               </span>
             </span>
@@ -38,7 +38,7 @@ export function ThankYou() {
 
       <main className="flex-1 flex items-center justify-center py-16 md:py-24">
         <div className="w-full max-w-[640px] mx-auto px-6 text-center">
-          <div className="bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] p-8 md:p-12 reveal">
+          <div className="bg-paper border border-line shadow-[0_22px_65px_#263e3920] p-8 md:p-12 reveal">
             <span className="flex h-16 w-16 mx-auto items-center justify-center rounded-full bg-sage text-deep mb-6">
               <Check className="w-8 h-8" strokeWidth={1.5} />
             </span>
@@ -50,15 +50,15 @@ export function ThankYou() {
             </p>
             <div className="grid gap-2.5 w-full max-w-[440px] mx-auto !text-left mb-8">
               <div className="flex items-center justify-start gap-3 bg-cream border border-line rounded-[3px] px-4 py-3 text-base md:text-[16px] text-deep !text-left">
-                <Clock className="w-5 h-5 shrink-0" />
+                <Check className="w-5 h-5 shrink-0" />
                 <span className="!text-left">Онлайн — 60 минут</span>
               </div>
               <div className="flex items-center justify-start gap-3 bg-cream border border-line rounded-[3px] px-4 py-3 text-base md:text-[16px] text-deep font-semibold !text-left">
-                <RussianRuble className="w-5 h-5 shrink-0" />
+                <Check className="w-5 h-5 shrink-0" />
                 <span className="!text-left">Стоимость — <span className="font-sans font-bold tabular-nums tracking-normal">1 500 ₽</span></span>
               </div>
               <div className="flex items-start justify-start gap-3 bg-cream border border-line rounded-[3px] px-4 py-3 text-base md:text-[16px] text-deep font-semibold !text-left">
-                <ShieldCheck className="w-5 h-5 shrink-0 mt-0.5" />
+                <Check className="w-5 h-5 shrink-0 mt-0.5" />
                 <span className="!text-left">Не почувствуете пользу — вернём деньги</span>
               </div>
             </div>
@@ -77,7 +77,7 @@ export function ThankYou() {
         </div>
       </main>
 
-      <footer className="bg-darkdeep text-[#8db8b8] text-[13px] py-6">
+      <footer className="bg-darkdeep text-[#a6b8ad] text-[13px] py-6">
         <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col sm:flex-row sm:justify-between gap-2">
           <span>© Пространство психологии</span>
           <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
