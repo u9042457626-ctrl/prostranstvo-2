@@ -15,6 +15,9 @@ const METHOD_LABELS: Record<ContactMethod, string> = {
   call: "Звонок",
 };
 
+const SOURCE_LABEL = "3 Психолог после развода лендинг";
+const PAGE_URL = "https://prostranstvo.bolt.host/";
+
 async function getTelegramConfig(): Promise<{ botToken: string; chatId: string } | null> {
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
@@ -52,26 +55,30 @@ Deno.serve(async (req: Request) => {
     }
 
     const methodLabel = METHOD_LABELS[contactMethod as ContactMethod] ?? contactMethod ?? "—";
-    const sentAt = new Intl.DateTimeFormat("ru-RU", {
+    const now = new Date();
+    const sentDate = new Intl.DateTimeFormat("ru-RU", {
       day: "numeric",
       month: "long",
+      year: "numeric",
+      timeZone: "Europe/Moscow",
+    }).format(now);
+    const sentTime = new Intl.DateTimeFormat("ru-RU", {
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "Europe/Moscow",
-    }).format(new Date());
+    }).format(now);
+    const commentText = typeof comment === "string" && comment.trim() ? comment.trim() : "—";
 
     const lines = [
-      "Новая заявка на консультацию",
-      "",
-      `Имя: ${name.trim()}`,
-      `Телефон: ${phone.trim()}`,
-      `Способ связи: ${methodLabel}`,
+      "🔔 Новая заявка",
+      `📍 Источник: ${SOURCE_LABEL}`,
+      `👤 Имя: ${name.trim()}`,
+      `📱 Телефон: ${phone.trim()}`,
+      `💬 Способ связи: ${methodLabel}`,
+      `📝 Комментарий: ${commentText}`,
+      `📅 Дата и время: ${sentDate} в ${sentTime}`,
+      `🔗 Страница: ${PAGE_URL}`,
     ];
-    lines.push("📍 Источник: Развод");
-    if (typeof comment === "string" && comment.trim()) {
-      lines.push(`Комментарий: ${comment.trim()}`);
-    }
-    lines.push(`Отправлено: ${sentAt} (МСК)`);
 
     const response = await fetch(`https://api.telegram.org/bot${config.botToken}/sendMessage`, {
       method: "POST",
