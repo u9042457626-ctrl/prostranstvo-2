@@ -472,14 +472,28 @@ function AppRasstavanie() {
           <span>© Пространство психологии</span>
           <span className="flex flex-col sm:flex-row gap-1 sm:gap-4">
             <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
-            <a
-              href={TG_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#d9e3dd] underline underline-offset-2 hover:text-white transition-colors"
-            >
-              Написать нам в Telegram
-            </a>
+            <span className="flex flex-wrap gap-2">
+              <a
+                href={TG_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Написать нам в Telegram"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
+              >
+                <Send className="h-4 w-4" strokeWidth={1.5} />
+                <span className="text-xs font-bold tracking-[0.02em]">Написать в Telegram</span>
+              </a>
+              <a
+                href={MAX_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Написать нам в MAX"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+                <span className="text-xs font-bold tracking-[0.02em]">Написать в MAX</span>
+              </a>
+            </span>
           </span>
         </div>
       </footer>
