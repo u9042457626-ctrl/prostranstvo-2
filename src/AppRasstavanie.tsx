@@ -166,9 +166,6 @@ function AppRasstavanie() {
             </span>
           </a>
           <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
-            <div className="text-[13px] md:text-[13px] text-muted hidden lg:block mr-3">
-              Психолог после развода — онлайн
-            </div>
             <a
               href={TG_LINK}
               target="_blank"
