@@ -6,6 +6,14 @@ import './index.css';
 
 const isThankYouPage = window.location.pathname.replace(/\/+$/, '') === '/thank-you';
 
+// Fresh navigations must always start at the top; hash links are handled after render.
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
+if (!window.location.hash) {
+  window.scrollTo(0, 0);
+}
+
 type YandexMetrika = (counterId: number, method: string, ...args: unknown[]) => void;
 
 const trackYandexRoute = (() => {

@@ -131,16 +131,27 @@ function AppRasstavanie() {
     };
 
     window.addEventListener("hashchange", scrollToHash);
-    if (document.readyState === "complete") {
-      window.requestAnimationFrame(scrollToHash);
-    } else {
-      window.addEventListener("load", scrollToHash, { once: true });
-    }
+    // Run once the page is settled: at mount and again after images/layout shift scrolling.
+    window.requestAnimationFrame(scrollToHash);
+    window.addEventListener("load", scrollToHash, { once: true });
+    const settleTimer = window.setTimeout(scrollToHash, 400);
 
     return () => {
       window.removeEventListener("hashchange", scrollToHash);
       window.removeEventListener("load", scrollToHash);
+      window.clearTimeout(settleTimer);
     };
+  }, []);
+
+  // Anchor-less navigation always starts at the very top, even if the browser
+  // or an in-app webview restored a previous scroll position after load.
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo(0, 0);
+    const timer = window.setTimeout(() => {
+      if (!window.location.hash) window.scrollTo(0, 0);
+    }, 400);
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
