@@ -173,20 +173,22 @@ function AppRasstavanie() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в Telegram"
-              className="md:hidden flex h-9 items-center justify-center gap-1 rounded-full bg-sage px-2.5 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
-              <Send className="h-4 w-4" strokeWidth={1.5} />
-              <span className="text-xs font-bold tracking-[0.02em]">Telegram</span>
+              <Send className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.5} />
+              <span className="hidden md:inline text-sm font-bold tracking-[0.02em]">Написать в Telegram</span>
+              <span className="md:hidden text-xs font-bold tracking-[0.02em]">Telegram</span>
             </a>
             <a
               href={MAX_LINK}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в MAX"
-              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-2.5 md:px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
-              <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
-              <span className="text-xs md:text-sm font-bold tracking-[0.02em]">MAX</span>
+              <MessageCircle className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.5} />
+              <span className="hidden md:inline text-sm font-bold tracking-[0.02em]">Написать в MAX</span>
+              <span className="md:hidden text-xs font-bold tracking-[0.02em]">MAX</span>
             </a>
           </div>
         </div>
@@ -468,32 +470,30 @@ function AppRasstavanie() {
       </main>
 
       <footer className="bg-darkdeep text-[#a6b8ad] text-[13px] md:text-[13px] py-6 pb-28">
-        <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col sm:flex-row sm:justify-between gap-2">
+        <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col items-center text-center gap-4">
           <span>© Пространство психологии</span>
-          <span className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-            <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
-            <span className="flex flex-wrap gap-2">
-              <a
-                href={TG_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Написать нам в Telegram"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
-              >
-                <Send className="h-4 w-4" strokeWidth={1.5} />
-                <span className="text-xs font-bold tracking-[0.02em]">Написать в Telegram</span>
-              </a>
-              <a
-                href={MAX_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Написать нам в MAX"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
-              >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                <span className="text-xs font-bold tracking-[0.02em]">Написать в MAX</span>
-              </a>
-            </span>
+          <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
+          <span className="flex flex-wrap justify-center gap-2">
+            <a
+              href={TG_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать нам в Telegram"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
+            >
+              <Send className="h-4 w-4" strokeWidth={1.5} />
+              <span className="text-xs font-bold tracking-[0.02em]">Написать в Telegram</span>
+            </a>
+            <a
+              href={MAX_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать нам в MAX"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
+            >
+              <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+              <span className="text-xs font-bold tracking-[0.02em]">Написать в MAX</span>
+            </a>
           </span>
         </div>
       </footer>
