@@ -393,11 +393,10 @@ function AppRasstavanie() {
                 1 500 ₽
               </div>
               <p className="font-sans text-2xl md:text-2xl font-semibold text-ink mb-2">
-                Стоимость первой консультации — <span className="font-sans font-semibold tabular-nums tracking-normal">1 500</span> ₽
+                Индивидуальная онлайн-консультация с психологом
               </p>
               <p className="text-base md:text-[18px] text-muted mb-7">
-                Индивидуальная онлайн-консультация с психологом. 60 минут, чтобы спокойно поговорить о вашей ситуации,
-                разобраться в переживаниях и обсудить возможные следующие шаги.
+                Продолжительность — 60 минут.
               </p>
               <CTAButton onOpenForm={openForm}>Записаться на консультацию</CTAButton>
             </div>
