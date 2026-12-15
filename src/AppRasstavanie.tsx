@@ -155,8 +155,10 @@ function AppRasstavanie() {
                 className="h-full w-full object-cover"
               />
             </span>
-            <span className="font-sans text-[15px] sm:text-lg md:text-xl font-bold leading-tight truncate text-deep">
-              Пространство психологии
+            <span className="font-sans text-[13px] sm:text-lg md:text-xl font-bold leading-[1.12] text-deep">
+              <span className="block sm:hidden">Пространство</span>
+              <span className="block sm:hidden">психологии</span>
+              <span className="hidden sm:inline">Пространство психологии</span>
               <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-rose2 mt-0.5">
                 Психологическое сообщество
               </span>
@@ -167,14 +169,24 @@ function AppRasstavanie() {
               Психолог после развода — онлайн
             </div>
             <a
+              href={TG_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать нам в Telegram"
+              className="md:hidden flex h-9 items-center justify-center gap-1 rounded-full bg-sage px-2.5 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+            >
+              <Send className="h-4 w-4" strokeWidth={1.5} />
+              <span className="text-xs font-bold tracking-[0.02em]">Telegram</span>
+            </a>
+            <a
               href={MAX_LINK}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в MAX"
-              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-2.5 md:px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
               <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
-              <span className="text-sm font-bold tracking-[0.02em]">MAX</span>
+              <span className="text-xs md:text-sm font-bold tracking-[0.02em]">MAX</span>
             </a>
           </div>
         </div>
