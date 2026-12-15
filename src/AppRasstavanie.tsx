@@ -204,7 +204,7 @@ function AppRasstavanie() {
                 Психолог после развода — онлайн
               </h1>
               <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
-                Поможем спокойно пройти через развод и вернуть опору в жизни.
+                Поможем справиться с переживаниями после развода, восстановить эмоциональное равновесие и вернуть уверенность в будущем.
               </p>
               <div className="flex flex-col items-start gap-2.5 text-base md:text-[16px] text-deep mb-5 bg-cream border border-line rounded-[3px] px-5 py-4">
                 <span className="inline-flex items-center gap-1.5">
