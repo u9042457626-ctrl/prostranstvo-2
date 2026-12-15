@@ -469,7 +469,7 @@ function AppRasstavanie() {
         </section>
       </main>
 
-      <footer className="bg-darkdeep text-[#a6b8ad] text-[13px] md:text-[13px] py-6 pb-28">
+      <footer className="bg-[#1B2D28] text-[#a6b8ad] text-[13px] md:text-[13px] py-6 pb-28 border-t border-white/10">
         <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col items-start text-left gap-4">
           <span>© Пространство психологии</span>
           <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
