@@ -302,9 +302,6 @@ function AppRasstavanie() {
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
                 Как проходит консультация?
               </h2>
-              <p className="text-base md:text-[18px] text-muted mt-4">
-                Во время первой консультации психолог поможет разобраться в ситуации, определить основные сложности и наметить дальнейшие шаги. Вам не нужно специально готовиться или подбирать правильные слова.
-              </p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-10">
               {steps.map((s, i) => (
