@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { supabase } from "./lib/supabaseClient";
-import { ArrowUpRight, Check, Phone, Send, Wind, X, MessageCircle, Smartphone } from "lucide-react";
+import { ArrowUpRight, Phone, Send, Wind, X, MessageCircle, Smartphone } from "lucide-react";
 
 type ContactMethod = "max" | "telegram" | "whatsapp" | "call";
 
@@ -12,7 +12,7 @@ const CONTACT_OPTIONS: { id: ContactMethod; label: string; icon: typeof Send }[]
   { id: "call", label: "Звонок", icon: Phone },
 ];
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "error";
 
 export function BookingForm({ onClose }: { onClose: () => void }) {
   const [method, setMethod] = useState<ContactMethod>("max");
@@ -73,11 +73,8 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
         // notification failure should not affect the user flow
       }
 
-      setStatus("success");
       // Redirect happens only after the request was saved successfully
-      setTimeout(() => {
-        window.location.assign("/thank-you");
-      }, 1200);
+      window.location.assign("/thank-you");
     } catch {
       setStatus("error");
     }
@@ -115,25 +112,7 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
           </button>
         </div>
 
-        {status === "success" ? (
-          <div className="text-center py-8">
-            <span className="flex h-14 w-14 mx-auto items-center justify-center rounded-full bg-sage text-deep mb-5">
-              <Check className="w-7 h-7" strokeWidth={1.5} />
-            </span>
-            <h4 className="text-[22px] md:text-[26px] leading-[1.3] mt-0 mb-3">Заявка отправлена</h4>
-            <p className="text-base md:text-[16px] text-muted leading-[1.6] mt-0 mb-7">
-              Спасибо, {name.trim()}. Мы свяжемся с вами в ближайшее время и обсудим вашу ситуацию.
-            </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="inline-flex items-center justify-center gap-3 bg-deep hover:bg-ink text-white no-underline px-7 py-4 text-base md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
-            >
-              Готово
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={submit} className="flex flex-col gap-5">
+        <form onSubmit={submit} className="flex flex-col gap-5">
             <fieldset className="border-0 p-0 m-0">
               <legend className="text-[13px] font-bold tracking-[0.08em] uppercase text-deep mb-2.5 p-0">
                 Как с вами связаться?
@@ -224,7 +203,6 @@ export function BookingForm({ onClose }: { onClose: () => void }) {
               )}
             </button>
           </form>
-        )}
       </div>
     </div>
   );
