@@ -470,10 +470,10 @@ function AppRasstavanie() {
       </main>
 
       <footer className="bg-darkdeep text-[#a6b8ad] text-[13px] md:text-[13px] py-6 pb-28">
-        <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col items-center text-center gap-4">
+        <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col items-start text-left gap-4">
           <span>© Пространство психологии</span>
           <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
-          <span className="flex flex-wrap justify-center gap-2">
+          <span className="flex flex-wrap justify-start gap-2">
             <a
               href={TG_LINK}
               target="_blank"
