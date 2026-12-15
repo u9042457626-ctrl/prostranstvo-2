@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowLeft, Check, Send } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 
 export function ThankYou() {
   useEffect(() => {
@@ -70,10 +70,6 @@ export function ThankYou() {
               Вернуться на главную
             </a>
           </div>
-          <p className="text-sm md:text-[14px] text-muted mt-6 leading-[1.5] inline-flex items-center gap-1.5">
-            <Send className="w-4 h-4" />
-            Если удобно, вы также можете написать нам в Telegram — ссылка в подвале сайта.
-          </p>
         </div>
       </main>
 
