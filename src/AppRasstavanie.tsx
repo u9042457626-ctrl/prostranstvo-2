@@ -68,16 +68,6 @@ const applySteps = [
   },
 ];
 
-function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={`text-[11px] md:text-[12px] leading-[1.5] tracking-[0.19em] uppercase font-bold text-rose2 ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 function CTAButton({
   children,
   variant = "deep",
@@ -446,7 +436,6 @@ function AppRasstavanie() {
         <section className="final-section bg-darkdeep text-white py-14 md:py-20">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-[7%] items-center">
             <div>
-              <Eyebrow className="text-leaf">Ваш следующий шаг</Eyebrow>
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 text-white">
                 Необязательно переживать развод в одиночку
               </h2>
