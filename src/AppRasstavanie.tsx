@@ -173,7 +173,7 @@ function AppRasstavanie() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в Telegram"
-              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-[4px] bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
               <Send className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.5} />
               <span className="hidden md:inline text-sm font-bold tracking-[0.02em]">Написать в Telegram</span>
@@ -184,7 +184,7 @@ function AppRasstavanie() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в MAX"
-              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              className="flex h-9 md:h-10 items-center justify-center gap-1.5 rounded-[4px] bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
             >
               <MessageCircle className="h-4 w-4 md:h-5 md:w-5" strokeWidth={1.5} />
               <span className="hidden md:inline text-sm font-bold tracking-[0.02em]">Написать в MAX</span>
@@ -479,7 +479,7 @@ function AppRasstavanie() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в Telegram"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
             >
               <Send className="h-4 w-4" strokeWidth={1.5} />
               <span className="text-xs font-bold tracking-[0.02em]">Написать в Telegram</span>
@@ -489,7 +489,7 @@ function AppRasstavanie() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Написать нам в MAX"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
+              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] bg-sage px-3 text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
               <span className="text-xs font-bold tracking-[0.02em]">Написать в MAX</span>
